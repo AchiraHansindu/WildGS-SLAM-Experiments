@@ -1,9 +1,15 @@
 inherit_from: ./configs/Dynamic/Wild_SLAM_Mocap/wild_slam_mocap.yaml
 scene: ANYmal1
 
-data:
-  input_folder: ROOT_FOLDER_PLACEHOLDER/scene2/ANYmal1
+gui: False
+mapping:
+  online_plotting: False
 
-cam: 
+cam:
   fx: 647.7445068359375
   fy: 646.9425659179688
+  H_out: 240
+  W_out: 400
+
+data:
+  input_folder: ROOT_FOLDER_PLACEHOLDER/scene2/ANYmal1

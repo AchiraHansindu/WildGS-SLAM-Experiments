@@ -1,0 +1,47 @@
+inherit_from: ./configs/wildgs_slam.yaml
+scene: my_custom_scene  # Change this to your scene name
+
+dataset: 'wild_slam_iphone'  # Use this for general datasets without GT poses
+
+# GUI and memory settings
+gui: False
+mapping:
+  online_plotting: False
+
+data:
+  input_folder: ./datasets/my_custom_data  # Change to your data path
+  output: ./output/Custom
+
+cam:
+  # Original image dimensions
+  H: 1080  # Your image height
+  W: 1920  # Your image width
+  
+  # Output resolution (reduced for memory)
+  H_out: 240
+  W_out: 400
+  
+  # Your camera intrinsics
+  fx: 1345.6   # Focal length X (pixels)
+  fy: 1345.6   # Focal length Y (pixels)
+  cx: 960.0    # Principal point X (image center X)
+  cy: 540.0    # Principal point Y (image center Y)
+  
+  # Uncomment if you have lens distortion coefficients [k1, k2, p1, p2, k3]
+  # distortion: [0.0, 0.0, 0.0, 0.0, 0.0]
+  
+  # Uncomment if you need to crop edges (like TUM datasets)
+  # H_edge: 0
+  # W_edge: 0
+
+mapping:
+  Training:
+    alpha: 0.8  # Balance between RGB and depth loss
+  uncertainty_params:
+    # For outdoor/unstable depth: reduce to 0.1 or 0.0
+    # For indoor/stable depth: use 0.2 (default)
+    uncer_depth_mult: 0.2
+  
+  # Reduce these if you encounter OOM errors
+  densify_until_iter: 10000
+  densification_interval: 150

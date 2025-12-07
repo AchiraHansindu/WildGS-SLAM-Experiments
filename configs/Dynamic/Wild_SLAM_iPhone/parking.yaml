@@ -1,6 +1,10 @@
 inherit_from: ./configs/Dynamic/Wild_SLAM_iPhone/wild_slam_iphone.yaml
 scene: iphone_parking
 
+gui: False
+mapping:
+  online_plotting: False
+
 data:
   input_folder: ROOT_FOLDER_PLACEHOLDER/parking
 
@@ -9,3 +13,5 @@ cam:
   fy: 1336.74609375
   cx: 957.005859375
   cy: 726.88409423828125
+  H_out: 240
+  W_out: 400

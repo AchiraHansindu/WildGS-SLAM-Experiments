@@ -2,9 +2,14 @@ inherit_from: ./configs/Dynamic/Wild_SLAM_Mocap/wild_slam_mocap.yaml
 scene: crowd_demo
 
 fast_mode: True
-gui: True
+gui: False  # Disabled to avoid OpenGL errors in headless environment
 mapping:
-  online_plotting: True
+  online_plotting: False  # Disabled with GUI
+
+# Reduced resolution to avoid CUDA OOM error
+cam:
+  H_out: 240
+  W_out: 400
 
 data:
   input_folder: ROOT_FOLDER_PLACEHOLDER/scene1/crowd

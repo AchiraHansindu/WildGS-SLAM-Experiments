@@ -1,6 +1,12 @@
 inherit_from: ./configs/Dynamic/Wild_SLAM_iPhone/wild_slam_iphone.yaml
 scene: iphone_piano
 
+gui: False
+mapping:
+  online_plotting: False
+  densify_until_iter: 10000  # Reduce from default 15000
+  densification_interval: 150  # Increase from default 100 to densify less often
+
 data:
   input_folder: ROOT_FOLDER_PLACEHOLDER/piano
 
@@ -9,3 +15,5 @@ cam:
   fy: 1351.06982421875
   cx: 961.050537109375
   cy: 730.18597412109375
+  H_out: 192
+  W_out: 320
