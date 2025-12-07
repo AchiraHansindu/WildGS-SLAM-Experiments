@@ -9,8 +9,6 @@ __pycache__/
 
 pretrained/
 
-output*/
-
 .vscode/
-
+.gitignore
 temp/
