@@ -1,0 +1,19 @@
+inherit_from: ./configs/Dynamic/Wild_SLAM_Mocap/wild_slam_mocap.yaml
+scene: table_tracking2_pretrained
+
+gui: False
+mapping:
+  online_plotting: False
+  uncertainty_params:
+    pretrained_checkpoint: ./pretrained/gru_pretrained_final.pth
+    dropout: 0.2  # Regularization to prevent overfitting
+
+cam:
+  fx: 647.5684814453125
+  fy: 646.766845703125
+  H_out: 240
+  W_out: 400
+
+data:
+  input_folder: ROOT_FOLDER_PLACEHOLDER/scene1/table_tracking2
+  output: ./output/Wild_SLAM_Mocap_gru

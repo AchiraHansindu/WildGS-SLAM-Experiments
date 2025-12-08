@@ -1,0 +1,19 @@
+inherit_from: ./configs/Dynamic/Wild_SLAM_Mocap/wild_slam_mocap.yaml
+scene: basketball_pretrained
+
+gui: False
+mapping:
+  online_plotting: False
+  uncertainty_params:
+    pretrained_checkpoint: ./output/Wild_SLAM_Mocap_gru/person_tracking_gru/uncertainty_mlp_weight.pth
+    dropout: 0.2  # Regularization to prevent overfitting to pretrain scene
+
+cam:
+  fx: 647.3926391601562
+  fy: 646.5911254882812
+  H_out: 240
+  W_out: 400
+
+data:
+  input_folder: ROOT_FOLDER_PLACEHOLDER/scene1/ball
+  output: ./output/Wild_SLAM_Mocap_gru

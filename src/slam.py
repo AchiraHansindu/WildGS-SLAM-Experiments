@@ -51,7 +51,9 @@ class SLAM:
 
         if self.cfg["mapping"]["uncertainty_params"]["activate"]:
             n_features = self.cfg["mapping"]["uncertainty_params"]["feature_dim"]
-            self.uncer_network = generate_uncertainty_mlp(n_features)
+            pretrained_path = self.cfg["mapping"]["uncertainty_params"].get("pretrained_checkpoint", None)
+            dropout_p = self.cfg["mapping"]["uncertainty_params"].get("dropout", 0.2)
+            self.uncer_network = generate_uncertainty_mlp(n_features, pretrained_path=pretrained_path, dropout_p=dropout_p)
             self.uncer_network.share_memory()
         else:
             self.uncer_network = None
