@@ -1,2 +1,2 @@
-,basketball_pretrained,crowd_pretrained,person_tracking_gru,Average
-wildgs-slam,0.21,0.39,1.90,0.84
+,basketball_pretrained,crowd_pretrained,person_tracking_gru,table_tracking2_pretrained,Average
+wildgs-slam,0.21,0.39,1.90,1.65,1.04
