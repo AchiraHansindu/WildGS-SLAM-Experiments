@@ -1,0 +1,18 @@
+inherit_from: ./configs/Custom/custom_template.yaml
+scene: IMG_9280_improved
+
+gui: False
+mapping:
+  online_plotting: False
+
+cam:
+  fx: 1340.6441650390625
+  fy: 1340.6441650390625
+  cx: 960.0
+  cy: 540.0
+  H_out: 240
+  W_out: 400
+
+data:
+  input_folder: ./datasets/custom_video/IMG_9280
+  output: ./output/Custom_improved

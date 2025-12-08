@@ -1,0 +1,16 @@
+inherit_from: ./configs/Dynamic/Wild_SLAM_Mocap/wild_slam_mocap.yaml
+scene: person_tracking_improved
+
+gui: False
+mapping:
+  online_plotting: False
+
+cam: 
+  fx: 647.5684814453125
+  fy: 646.766845703125
+  H_out: 240
+  W_out: 400
+
+data:
+  input_folder: ./datasets/Wild_SLAM_Mocap/scene1/person_tracking
+  output: ./output/Wild_SLAM_Mocap_improved

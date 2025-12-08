@@ -1,0 +1,39 @@
+inherit_from: ./configs/wildgs_slam.yaml
+scene: my_video_2
+
+dataset: 'wild_slam_iphone'
+
+# GUI and memory settings (disabled for 8GB GPU)
+gui: False
+mapping:
+  online_plotting: False
+
+data:
+  input_folder: ./datasets/my_custom_data
+  output: ./output/Custom
+
+cam:
+  # Original image dimensions (after rotation: 480x848)
+  H: 848
+  W: 480
+  
+  # Output resolution (reduced for memory, maintaining aspect ratio)
+  H_out: 424  # 848/2, divisible by 8
+  W_out: 240  # 480/2, divisible by 8
+  
+  # Camera intrinsics (estimated for smartphone camera)
+  # Assuming ~60-65 degree FOV typical for smartphones
+  fx: 400.0    # Estimated focal length X
+  fy: 400.0    # Estimated focal length Y
+  cx: 240.0    # Principal point X (W/2)
+  cy: 424.0    # Principal point Y (H/2)
+
+mapping:
+  Training:
+    alpha: 0.8
+  uncertainty_params:
+    uncer_depth_mult: 0.2
+  
+  # Reduced settings for 8GB GPU
+  densify_until_iter: 8000
+  densification_interval: 150
